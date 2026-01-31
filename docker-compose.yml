@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    env_file: .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth-service
+      - catalog-service
+      - orders-service
+
+  auth-service:
+    build: ./auth-service
+    container_name: auth-service
+    env_file: .env
+    depends_on:
+      - mongo-auth
+
+  catalog-service:
+    build: ./catalog-service
+    container_name: catalog-service
+    env_file: .env
+    depends_on:
+      - mongo-catalog
+
+  orders-service:
+    build: ./orders-service
+    container_name: orders-service
+    env_file: .env
+    depends_on:
+      - mongo-orders
+
+  mongo-auth:
+    image: mongo:7
+    container_name: mongo-auth
+
+  mongo-catalog:
+    image: mongo:7
+    container_name: mongo-catalog
+
+  mongo-orders:
+    image: mongo:7
+    container_name: mongo-orders
